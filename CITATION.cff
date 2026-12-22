@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "OEIS A226163: Zhi-Wei Sun's Legendre-Factorial Determinant Characterization in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - OEIS A226163
+  - Zhi-Wei Sun conjectures
+  - Legendre symbol
+  - Jacobi symbol
+  - character-matrix determinants
+  - Vandermonde factorization

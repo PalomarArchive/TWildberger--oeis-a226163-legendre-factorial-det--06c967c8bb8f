@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: 'OEIS A226163: Zhi-Wei Sun''s Legendre-Factorial Determinant Characterization'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Zhi-Wei Sun's (2013) characterization
+    of the zeros of OEIS sequence A226163: for every n >= 2, the determinant a(n) of the
+    ((p_n - 1) / 2)-by-((p_n - 1) / 2) Legendre-symbol matrix
+    M_{i, j} = ((i^2 - ((p_n - 1) / 2)! * j) / p_n) (1 <= i, j <= (p_n - 1) / 2, where p_n is the
+    n-th prime) vanishes if and only if p_n == 3 (mod 4). Copies OeisA226163.legendreMatrix,
+    OeisA226163.a, and OeisA226163.conjecture verbatim from google-deepmind/formal-conjectures
+    commit e67fd72ee1f47cc0f1056536be90f642ba124d55 and supplies a complete unconditional proof of
+    OeisA226163.conjecture (selected in comparator.json). Internally, OeisA226163Proofs.lean proves
+    two supporting theorems over arbitrary odd primes p >= 3 — an exact integer-matrix involution
+    identity (P - Q) D (2 A)^T = -(2 A)(P - Q) proving det(legendreMatrix p) = 0 when p == 3 (mod 4)
+    (OeisA226163Proofs.det_legendreMatrix_eq_zero_of_mod_four_eq_three), and a mod-p Euler-criterion
+    rank-m matrix factorization Mp = V * B proving det(legendreMatrix p) != 0 (mod p) when
+    p == 1 (mod 4) (OeisA226163Proofs.det_legendreMatrix_ne_zero_of_mod_four_eq_one).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - '11A15'
+  - '11C20'
+  - '15A15'
+  - '68V20'
+sources:
+- title: 'OEIS Sequence A226163: Determinant of the (p_n-1)/2-by-(p_n-1)/2 matrix with (i,j)-entry ((i^2 - ((p_n-1)/2)! j) / p_n)'
+  authors:
+  - Zhi-Wei Sun
+  type: web
+  relationship: formalizes
+  id: https://oeis.org/A226163
+  location: 'The On-Line Encyclopedia of Integer Sequences, A226163, Conjecture of Aug 13 2013'
+  note: >-
+    States Zhi-Wei Sun's conjecture that a(n) = 0 if and only if p_n == 3 (mod 4) for all n >= 2,
+    subsequently noted as proved in T. Adamczewski (arXiv:2608.11941) and formalized here
+    unconditionally in Lean 4.36.0 as OeisA226163.conjecture.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Oeis/226163.lean
+  relationship: formalizes_conjecture_from
+  note: >-
+    Reuses the definitions OeisA226163.legendreMatrix and OeisA226163.a and the theorem statement
+    OeisA226163.conjecture character-for-character from google-deepmind/formal-conjectures at commit
+    e67fd72ee1f47cc0f1056536be90f642ba124d55, and supplies the complete Lean proof in
+    OeisA226163Proofs.lean and Solution.lean.
+status:
+  scope: >-
+    Complete unconditional proof of the comparator-selected theorem OeisA226163.conjecture (backed
+    by supporting prime-level theorems OeisA226163Proofs.det_legendreMatrix_eq_zero_of_mod_four_eq_three,
+    OeisA226163Proofs.det_legendreMatrix_ne_zero_of_mod_four_eq_one, and
+    OeisA226163Proofs.det_legendreMatrix_eq_zero_iff) over stock Mathlib v4.36.0 (0 placeholders,
+    0 custom axioms, 0 compiler trust escapes).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via local compile-time Audit.lean axiom and
+      Challenge-vs-Solution declaration-skeleton parity check, Challenge/Solution constant AST
+      parity check, external leanchecker --fresh Solution kernel replay on 64 GB Apple M5 Max, and
+      6-kernel Linux bubblewrap lake comparator --paranoid replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character definition and theorem-signature alignment with
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55, local
+    Challenge.lean vs Solution.lean parity via Audit.lean and check_comparator_parity.lean,
+    separation of comparator-selected public theorem OeisA226163.conjecture from supporting lemmas
+    in OeisA226163Proofs.lean, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OeisA226163
+  statements:
+  - source: 'Zhi-Wei Sun (2013), OEIS A226163 vanishing characterization a(n) = 0 <-> p_n % 4 = 3 (FormalConjectures/Oeis/226163.lean @ e67fd72ee1f47cc0f1056536be90f642ba124d55)'
+    lean: OeisA226163.conjecture
+    module: Solution
+    status: proved
+    note: >-
+      Unconditional proof matching FormalConjectures/Oeis/226163.lean line 114 verbatim for all
+      n >= 2, derived from OeisA226163Proofs.det_legendreMatrix_eq_zero_iff.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Zhi-Wei Sun, and T. Adamczewski.
